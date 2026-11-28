@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demo danh mục đầu tư cá nhân - theo dõi tài sản, hiệu suất và phân bổ đầu tư.">
+  <title>My Wealth | Investment Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">W</span><span>my<span class="brand-light">wealth</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Tổng quan</a>
+        <a class="nav-link" href="#holdings"><span class="nav-icon">◫</span> Khoản đầu tư</a>
+        <a class="nav-link" href="#allocation"><span class="nav-icon">◉</span> Phân bổ tài sản</a>
+        <a class="nav-link" href="#activity"><span class="nav-icon">↗</span> Hoạt động</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Cần một gợi ý?</strong><p>Xem lại chiến lược đầu tư và cân bằng danh mục định kỳ.</p><a href="#insights">Khám phá <span>→</span></a></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Alex Morgan</strong><small>Nhà đầu tư cá nhân</small></div><button class="more-btn" aria-label="Tùy chọn tài khoản">•••</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+        <div><div class="eyebrow">THỨ BẢY, 29 THÁNG 11, 2026</div><h1>Danh mục đầu tư</h1></div>
+        <div class="top-actions"><span class="market-status"><i></i> Thị trường đang mở</span><button class="icon-button" aria-label="Thông báo">♧<b></b></button><button class="primary-button" id="addInvestmentBtn">＋ Thêm khoản đầu tư</button></div>
+      </header>
+
+      <section class="welcome-row"><div><h2>Chào buổi sáng, Alex <span>✦</span></h2><p>Đây là tổng quan tài sản của bạn hôm nay.</p></div><button class="period-select" id="periodSelect">30 ngày qua⌄</button></section>
+
+      <section class="stats-grid" aria-label="Tổng quan tài chính">
+        <article class="stat-card total-card"><div class="stat-top"><span>Tổng giá trị danh mục</span><span class="stat-symbol">⌁</span></div><div class="stat-value" id="portfolioValue">₫1.284.650.000</div><div class="stat-foot"><span class="positive">↗ 8,42%</span><span> so với tháng trước</span></div><div class="sparkline"><svg viewBox="0 0 180 44" preserveAspectRatio="none"><path d="M0 35 C18 32 17 22 32 27 S52 34 63 19 S83 27 96 15 S117 21 128 12 S149 20 160 6 S172 12 180 2" /></svg></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Tổng lợi nhuận</span><span class="stat-symbol green">↗</span></div><div class="stat-value">+₫96.420.000</div><div class="stat-foot"><span class="positive">+12,6%</span><span> lợi nhuận ròng</span></div><div class="mini-note">So với vốn ban đầu</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Khoản đầu tư</span><span class="stat-symbol purple">▤</span></div><div class="stat-value" id="holdingCount">08</div><div class="stat-foot"><span>Đang nắm giữ</span><span class="dot-separator">•</span><span>04 loại tài sản</span></div><div class="mini-note">Đa dạng hóa danh mục</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Hiệu suất hôm nay</span><span class="stat-symbol orange">⌁</span></div><div class="stat-value positive">+₫4.280.000</div><div class="stat-foot"><span class="positive">+0,34%</span><span> trong ngày</span></div><div class="mini-note">Cập nhật theo dữ liệu mẫu</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel performance-panel">
+          <div class="panel-heading"><div><h3>Hiệu suất danh mục</h3><p>Theo dõi biến động tài sản theo thời gian</p></div><button class="subtle-select" id="chartPeriod">6 tháng⌄</button></div>
+          <div class="chart-legend"><span><i class="legend-dot blue"></i> Danh mục của tôi</span><span><i class="legend-dot gray"></i> VN-Index</span></div>
+          <div class="chart-wrap"><canvas id="performanceChart" aria-label="Biểu đồ hiệu suất danh mục" role="img"></canvas></div>
+          <div class="chart-summary"><div><small>Giá trị đầu kỳ</small><strong>₫1.105.200.000</strong></div><div><small>Giá trị hiện tại</small><strong>₫1.284.650.000</strong></div><div><small>Tăng trưởng</small><strong class="positive">+16,24%</strong></div></div>
+        </article>
+
+        <article class="panel allocation-panel" id="allocation">
+          <div class="panel-heading"><div><h3>Phân bổ tài sản</h3><p>Cơ cấu danh mục hiện tại</p></div><button class="kebab" aria-label="Tùy chọn">•••</button></div>
+          <div class="donut-wrap"><canvas id="allocationChart" aria-label="Biểu đồ phân bổ tài sản" role="img"></canvas><div class="donut-center"><small>Tổng tài sản</small><strong>1,28 tỷ</strong></div></div>
+          <div class="allocation-list">
+            <div><span><i class="legend-dot blue"></i>Cổ phiếu</span><strong>45%</strong></div>
+            <div><span><i class="legend-dot violet"></i>Quỹ ETF</span><strong>25%</strong></div>
+            <div><span><i class="legend-dot amber"></i>Tiền mặt</span><strong>20%</strong></div>
+            <div><span><i class="legend-dot teal"></i>Trái phiếu</span><strong>10%</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel holdings-panel" id="holdings">
+        <div class="panel-heading holdings-heading"><div><h3>Khoản đầu tư của bạn</h3><p>Danh sách tài sản đang được theo dõi</p></div><div class="table-actions"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm khoản đầu tư..." aria-label="Tìm khoản đầu tư"></label><button class="outline-button" id="exportBtn">↓ Xuất dữ liệu</button></div></div>
+        <div class="table-scroll"><table><thead><tr><th>TÀI SẢN</th><th>SỐ LƯỢNG</th><th>GIÁ HIỆN TẠI</th><th>GIÁ TRỊ</th><th>LỢI NHUẬN</th><th></th></tr></thead><tbody id="holdingsBody">
+          <tr data-name="Vietcombank"><td><div class="asset-cell"><span class="asset-logo logo-vcb">V</span><div><strong>Vietcombank</strong><small>VCB · Cổ phiếu</small></div></div></td><td>500 CP</td><td>₫92.400</td><td class="value-cell">₫46.200.000</td><td><span class="gain-pill">+14,2%</span></td><td>•••</td></tr>
+          <tr data-name="FPT Corporation"><td><div class="asset-cell"><span class="asset-logo logo-fpt">F</span><div><strong>FPT Corporation</strong><small>FPT · Cổ phiếu</small></div></div></td><td>800 CP</td><td>₫128.500</td><td class="value-cell">₫102.800.000</td><td><span class="gain-pill">+22,8%</span></td><td>•••</td></tr>
+          <tr data-name="Vingroup"><td><div class="asset-cell"><span class="asset-logo logo-vic">V</span><div><strong>Vingroup</strong><small>VIC · Cổ phiếu</small></div></div></td><td>300 CP</td><td>₫42.100</td><td class="value-cell">₫12.630.000</td><td><span class="loss-pill">−3,4%</span></td><td>•••</td></tr>
+          <tr data-name="VFMVN30 ETF"><td><div class="asset-cell"><span class="asset-logo logo-etf">E</span><div><strong>VFMVN30 ETF</strong><small>E1VFVN30 · Quỹ ETF</small></div></div></td><td>2.000 CCQ</td><td>₫28.750</td><td class="value-cell">₫57.500.000</td><td><span class="gain-pill">+8,6%</span></td><td>•••</td></tr>
+          <tr data-name="Trái phiếu Chính phủ"><td><div class="asset-cell"><span class="asset-logo logo-bond">B</span><div><strong>Trái phiếu Chính phủ</strong><small>GOV · Trái phiếu</small></div></div></td><td>100 TP</td><td>₫1.000.000</td><td class="value-cell">₫100.000.000</td><td><span class="gain-pill">+5,0%</span></td><td>•••</td></tr>
+        </tbody></table></div>
+        <div class="table-footer"><span id="tableCount">Hiển thị 5 trong 8 khoản đầu tư</span><a href="#holdings">Xem tất cả khoản đầu tư →</a></div>
+      </section>
+
+      <section class="bottom-grid" id="activity">
+        <article class="panel activity-panel"><div class="panel-heading"><div><h3>Hoạt động gần đây</h3><p>Các giao dịch mới nhất của bạn</p></div><a href="#activity" class="text-link">Xem tất cả</a></div>
+          <div class="activity-item"><span class="activity-icon buy">↙</span><div><strong>Mua FPT Corporation</strong><small>Hôm nay, 09:42 AM</small></div><b class="activity-amount">−₫12.850.000</b></div>
+          <div class="activity-item"><span class="activity-icon sell">↗</span><div><strong>Cổ tức Vietcombank</strong><small>28 Th11, 2026 · 14:20</small></div><b class="positive activity-amount">+₫2.400.000</b></div>
+          <div class="activity-item"><span class="activity-icon buy">↙</span><div><strong>Mua VFMVN30 ETF</strong><small>25 Th11, 2026 · 10:15</small></div><b class="activity-amount">−₫5.750.000</b></div>
+        </article>
+        <article class="panel insight-panel" id="insights"><div class="insight-badge">✦ GÓC NHÌN ĐẦU TƯ</div><h3>Danh mục của bạn đang đi đúng hướng!</h3><p>Tỷ trọng cổ phiếu đang chiếm 45% tổng tài sản. Hãy cân nhắc đánh giá lại mức độ đa dạng hóa và khẩu vị rủi ro của bạn.</p><a href="#allocation">Xem phân bổ tài sản <span>→</span></a><div class="insight-decoration">✳</div></article>
+      </section>
+      <footer>© 2026 MyWealth. Dữ liệu chỉ mang tính minh họa cho mục đích học tập.</footer>
+    </main>
+  </div>
+
+  <dialog id="investmentDialog">
+    <form method="dialog" id="investmentForm">
+      <div class="dialog-head"><div><span class="eyebrow">DANH MỤC CỦA BẠN</span><h2>Thêm khoản đầu tư</h2></div><button class="close-dialog" aria-label="Đóng">×</button></div>
+      <label>Tên tài sản<input name="asset" required placeholder="Ví dụ: Bitcoin"></label>
+      <label>Mã tài sản / Loại<input name="ticker" required placeholder="Ví dụ: BTC · Tài sản số"></label>
+      <div class="form-row"><label>Số lượng<input name="quantity" type="number" min="0.0001" step="any" required placeholder="100"></label><label>Giá hiện tại (₫)<input name="price" type="number" min="1" required placeholder="50000"></label></div>
+      <button class="primary-button submit-button" type="submit">Thêm vào danh mục</button>
+      <p class="form-hint">Dữ liệu bạn thêm được lưu trên trình duyệt này.</p>
+    </form>
+  </dialog>
+</body>
+</html>
