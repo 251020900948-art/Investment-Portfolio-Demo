@@ -82,6 +82,35 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('tableCount').textContent = 'Hiển thị ' + count + ' khoản đầu tư mẫu';
   }
 
+  // Khôi phục các khoản đầu tư đã thêm ở lần truy cập trước.
+  try {
+    const savedHoldings = JSON.parse(localStorage.getItem('mywealth-holdings') || '[]');
+    if (Array.isArray(savedHoldings)) {
+      savedHoldings.forEach(item => {
+        if (!item || typeof item.asset !== 'string' || !Number.isFinite(Number(item.quantity)) || !Number.isFinite(Number(item.price))) return;
+        const row = document.createElement('tr');
+        row.dataset.name = item.asset;
+        const assetCell = document.createElement('td');
+        const wrapper = document.createElement('div'); wrapper.className = 'asset-cell';
+        const logo = document.createElement('span'); logo.className = 'asset-logo logo-etf'; logo.textContent = item.asset.charAt(0).toUpperCase();
+        const details = document.createElement('div');
+        const name = document.createElement('strong'); name.textContent = item.asset;
+        const ticker = document.createElement('small'); ticker.textContent = String(item.ticker || '');
+        details.append(name, ticker); wrapper.append(logo, details); assetCell.append(wrapper);
+        const quantityCell = document.createElement('td'); quantityCell.textContent = Number(item.quantity).toLocaleString('vi-VN');
+        const priceCell = document.createElement('td'); priceCell.textContent = money(Number(item.price));
+        const valueCell = document.createElement('td'); valueCell.className = 'value-cell'; valueCell.textContent = money(Number(item.quantity) * Number(item.price));
+        const badgeCell = document.createElement('td'); const badge = document.createElement('span'); badge.className = 'gain-pill'; badge.textContent = 'Đã lưu'; badgeCell.append(badge);
+        const moreCell = document.createElement('td'); moreCell.textContent = '•••';
+        row.append(assetCell, quantityCell, priceCell, valueCell, badgeCell, moreCell);
+        document.getElementById('holdingsBody').prepend(row);
+      });
+      if (savedHoldings.length) updateCount();
+    }
+  } catch (error) {
+    console.warn('Không thể khôi phục danh mục đã lưu:', error);
+  }
+
   // Xuất danh mục đang hiển thị thành CSV, mở được bằng Excel.
   document.getElementById('exportBtn').addEventListener('click', () => {
     const rows = [['Tên tài sản', 'Số lượng', 'Giá hiện tại', 'Giá trị']];
